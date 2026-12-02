@@ -1,0 +1,45 @@
+{
+  "siteName": "Дина Сабитова",
+  "siteUrl": "https://dinasabitova.ru",
+  "lang": "ru",
+  "repo": "murzzsite/sabitova-psy",
+  "ref": "AJZ3SKZ29B",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Статьи психолога и коуча Дины Сабитовой об отношениях, семейных сценариях, состоянии и деньгах.",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Дина Сабитова",
+    "jobTitle": "Психолог, коуч и наставник",
+    "type": "Person"
+  },
+  "ctaTitle": "Хотите разобрать свою ситуацию?",
+  "ctaText": "Запишитесь на диагностику: 25 минут, бесплатно. Определим запрос и цели и решим, какой формат вам подходит.",
+  "ctaButton": "Записаться на диагностику",
+  "ctaUrl": "/#contact",
+  "disclaimer": "Статья носит информационный характер и не заменяет консультацию специалиста. Если вам очень тяжело или есть мысли о причинении себе вреда, обратитесь к врачу или в службу экстренной психологической помощи.",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/otnosheniya-novogo-vremeni.html",
+    "/zdorovoe-sostoyanie.html",
+    "/finansovoe-rasshirenie.html",
+    "/presentation.html",
+    "/documents.html"
+  ],
+  "indexNowKey": "949c9975a4adae8912cd44f621bc6c58",
+  "previewSecret": "442fd9bc122593ec",
+  "theme": {
+    "accent": "var(--accent)",
+    "accent-soft": "var(--sun)",
+    "bg": "var(--ground)",
+    "surface": "#ffffff",
+    "ink": "var(--ink)",
+    "text": "var(--ink)",
+    "soft": "var(--ink-soft)",
+    "line": "var(--aqua)",
+    "radius": "0px"
+  }
+}
