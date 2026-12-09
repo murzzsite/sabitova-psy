@@ -1,16 +1,14 @@
 {
   "site": "https://dinasabitova.ru",
-  "updated": "2026-12-08",
-  "awaiting": [
+  "updated": "2026-12-09",
+  "awaiting": [],
+  "scheduled": [],
+  "published": [
     {
       "slug": "povtoryayushchiesya-scenarii-v-otnosheniyah",
-      "path": "articles/povtoryayushchiesya-scenarii-v-otnosheniyah.md",
       "title": "Повторяющиеся сценарии в отношениях: откуда они берутся и как их заметить",
-      "description": "Почему в отношениях повторяются одни и те же ссоры и выбор партнёров, откуда берутся семейные сценарии, как их заметить и с чего начать, если хочется иначе.",
-      "reading_time": "8 мин чтения",
-      "preview_url": "https://dinasabitova.ru/blog/preview/ae37ecf35630/povtoryayushchiesya-scenarii-v-otnosheniyah/"
+      "url": "https://dinasabitova.ru/blog/povtoryayushchiesya-scenarii-v-otnosheniyah/",
+      "date": "2026-12-09"
     }
-  ],
-  "scheduled": [],
-  "published": []
+  ]
 }
