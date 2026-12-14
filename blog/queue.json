@@ -1,7 +1,32 @@
 {
   "site": "https://dinasabitova.ru",
-  "updated": "2026-12-13",
-  "awaiting": [],
+  "updated": "2026-12-14",
+  "awaiting": [
+    {
+      "slug": "net-doveriya-v-pare",
+      "path": "articles/net-doveriya-v-pare.md",
+      "title": "Нет доверия в паре: что с этим делать, когда разговоры заканчиваются обидой или молчанием",
+      "description": "Разговоры заканчиваются обидой или молчанием? Разбираем, почему в паре пропадает доверие, что его разрушает и с каких шагов можно начать восстанавливать.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://dinasabitova.ru/blog/preview/71943d00689a/net-doveriya-v-pare/"
+    },
+    {
+      "slug": "postoyannaya-trevoga-i-napryazhenie",
+      "path": "articles/postoyannaya-trevoga-i-napryazhenie.md",
+      "title": "Постоянная тревога и напряжение: как вернуть себе опору",
+      "description": "Не получается расслабиться, мысли крутятся по кругу, сил всё меньше? Разбираем, как заметить тревогу, что помогает в моменте и когда обратиться за помощью.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://dinasabitova.ru/blog/preview/0e5e46dc540c/postoyannaya-trevoga-i-napryazhenie/"
+    },
+    {
+      "slug": "strah-nazvat-cenu",
+      "path": "articles/strah-nazvat-cenu.md",
+      "title": "Страшно назвать цену или попросить повышения: откуда это и что с этим делать",
+      "description": "Снижаете стоимость, не просите повышения, оправдываетесь за цену? Разбираем, откуда берётся страх говорить о деньгах и как начать действовать по-другому.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://dinasabitova.ru/blog/preview/d3e58b99f358/strah-nazvat-cenu/"
+    }
+  ],
   "scheduled": [],
   "published": [
     {
