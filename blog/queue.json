@@ -1,15 +1,7 @@
 {
   "site": "https://dinasabitova.ru",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "awaiting": [
-    {
-      "slug": "denezhnye-ustanovki-iz-semi",
-      "path": "articles/denezhnye-ustanovki-iz-semi.md",
-      "title": "Денежные установки из семьи: как заметить то, что мешает расти в доходе",
-      "description": "Откуда берутся денежные страхи и семейные установки, по каким фразам их заметить, какое упражнение сделать самому и когда нужна поддержка.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://dinasabitova.ru/blog/preview/745150298aaf/denezhnye-ustanovki-iz-semi/"
-    },
     {
       "slug": "net-doveriya-v-pare",
       "path": "articles/net-doveriya-v-pare.md",
@@ -37,6 +29,12 @@
   ],
   "scheduled": [],
   "published": [
+    {
+      "slug": "denezhnye-ustanovki-iz-semi",
+      "title": "Денежные установки из семьи: как заметить то, что мешает расти в доходе",
+      "url": "https://dinasabitova.ru/blog/denezhnye-ustanovki-iz-semi/",
+      "date": "2026-12-18"
+    },
     {
       "slug": "povtoryayushchiesya-scenarii-v-otnosheniyah",
       "title": "Повторяющиеся сценарии в отношениях: откуда они берутся и как их заметить",
