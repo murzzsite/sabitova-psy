@@ -451,6 +451,7 @@
       </label>
       <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
       <button type="submit" class="btn">Отправить заявку</button>
+      <p id="leadFormStatus" role="status" aria-live="polite" aria-atomic="true" style="grid-column:1/-1;font-size:16px;line-height:1.45;overflow-wrap:anywhere;margin:12px 0 0" hidden></p>
       <label class="check"><input type="checkbox" name="consent_pd" value="да" required> <span>Даю <a href="docs/soglasie-na-obrabotku-pd.pdf" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="docs/politika-konfidencialnosti.pdf" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
       <label class="check"><input type="checkbox" name="consent_ads" value="да"> <span>Согласен(на) получать <a href="docs/soglasie-na-rassylku.pdf" target="_blank" rel="noopener">рекламные сообщения</a> (необязательно)</span></label>
     </form>
@@ -493,7 +494,7 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=4442ba36f7"></script>
 <script src="cookie.js" defer></script>
 <script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"sabitova-psy",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
 </body>

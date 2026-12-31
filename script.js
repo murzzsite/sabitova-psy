@@ -71,41 +71,86 @@
 
   // ===== FORM SUBMIT → CLOUDFLARE WORKER → TELEGRAM =====
   const form = document.getElementById('leadForm');
+  let leadPending = false;
+  const leadFeedback = document.getElementById('leadFormStatus');
+  function showLeadStatus(message, field, fallback) {
+    if (!leadFeedback) return;
+    leadFeedback.hidden = !message;
+    leadFeedback.textContent = message;
+    if (fallback) {
+      const link = document.createElement('a');
+      link.href = fallback.href;
+      link.textContent = fallback.label;
+      link.style.cssText = 'display:inline-block;padding:8px 0;color:inherit;text-decoration:underline;text-underline-offset:3px';
+      if (link.protocol === 'https:') {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      leadFeedback.append(document.createElement('br'), link);
+    }
+    if (field) {
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    }
+  }
+  form?.addEventListener('input', e => {
+    e.target.removeAttribute('aria-invalid');
+    if (!leadPending) showLeadStatus('');
+  });
   form?.addEventListener('submit', async e => {
     e.preventDefault();
+    if (leadPending) return;
     const btn = form.querySelector('button[type="submit"]');
-    const orig = btn.textContent;
-
-    const fd = new FormData(form);
-    const payload = {};
-    fd.forEach((v, k) => { payload[k] = v; });
-
+    const label = btn;
+    const orig = label.textContent;
+    const payload = Object.fromEntries(new FormData(form));
     if (payload._gotcha) return;
-    if (!payload.consent_pd) { alert('Отметьте согласие на обработку персональных данных'); return; }
-
-    if (!payload.name || (!payload.phone && !payload.contact)) {
-      alert('Заполните имя и контактные данные');
-      return;
+    const fields = form.elements;
+    const contact = (payload.contact || '').trim();
+    const digits = contact.replace(/\D/g, '');
+    const validPhone = /^[+\d][\d ()-]*$/.test(contact) && digits.length >= 10 && digits.length <= 15;
+    payload.name = (payload.name || '').trim();
+    if (!payload.name) return showLeadStatus('Укажите, как к вам обращаться.', fields.namedItem('name'));
+    const username = contact.replace(/^(?:(?:https?:\/\/)?t\.me\/|@)/i, '').replace(/\/$/, '');
+    const telegram = /^[a-z][a-z0-9_]{2,31}$/i.test(username);
+    if (!validPhone && !telegram) {
+      return showLeadStatus('Укажите полный номер телефона или имя пользователя Telegram, например @primer.', fields.namedItem('contact'));
+    }
+    payload.contact = contact;
+    if (!fields.namedItem('consent_pd').checked) {
+      return showLeadStatus('Для отправки заявки отметьте согласие на обработку персональных данных.', fields.namedItem('consent_pd'));
     }
 
+    leadPending = true;
     btn.disabled = true;
-    btn.textContent = 'Отправляем...';
-
+    label.textContent = 'Отправляем…';
+    showLeadStatus('');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
-      const resp = await fetch(LEAD_ENDPOINT, {
+
+      const response = await fetch(LEAD_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify(withChecklistSource(payload)),
       });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      btn.textContent = 'Заявка отправлена';
-      form.reset();
-    } catch (err) {
-      console.error(err);
-      btn.textContent = 'Ошибка, попробуйте ещё раз';
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+    } catch (error) {
+      const message = error.name === 'AbortError'
+        ? 'Сервер не подтвердил получение заявки. Введённые данные остались в форме.'
+        : 'Не удалось подтвердить отправку. Данные остались в форме. Попробуйте ещё раз.';
+      showLeadStatus(message, null, { href: 'https://t.me/m/1aRt1kjPNzMy', label: 'Написать в Telegram' });
+      return;
     } finally {
-      setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3000);
+      clearTimeout(timeout);
+      leadPending = false;
+      label.textContent = orig;
+      btn.disabled = false;
     }
+    form.reset();
+
+    showLeadStatus('Заявка отправлена.');
   });
 
   // Smooth scroll with header offset
