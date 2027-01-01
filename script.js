@@ -136,6 +136,8 @@
         body: JSON.stringify(withChecklistSource(payload)),
       });
       if (!response.ok) throw new Error('HTTP ' + response.status);
+      const receipt = await response.json();
+      if (!receipt || receipt.ok !== true) throw new Error('No delivery confirmation');
     } catch (error) {
       const message = error.name === 'AbortError'
         ? 'Сервер не подтвердил получение заявки. Введённые данные остались в форме.'
